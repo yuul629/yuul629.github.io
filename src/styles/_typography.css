@@ -7,6 +7,7 @@
   --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
   --font-condensed: 'Roboto Condensed', 'Arial Narrow', sans-serif;
   --font-mono: 'Source Code Pro', 'Roboto Mono', 'Fira Code', ui-monospace, monospace;
+  --font-display: "Heritage Legacy", sans-serif;
 }
 
 /* ─── Base typography ────────────────────────────────────────────────────── */
@@ -24,18 +25,17 @@ body {
   background-color: var(--global-bg-color);
 }
 
-/* Headings */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  scroll-margin-top: 66px; /* offset for fixed navbar */
-}
-
+  /* Headings */
+    h1,
+      h2,
+        h3,
+          h4,
+            h5,
+              h6 {
+                  font-family: var(--font-display);
+                      font-weight: normal;
+                        }
+                        
 /* Links */
 a {
   color: var(--global-theme-color);

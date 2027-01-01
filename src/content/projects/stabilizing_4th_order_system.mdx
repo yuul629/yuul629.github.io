@@ -1,0 +1,285 @@
+---
+title: Control Engineering – Maximizing Performance of a Fourth-Order Motion Setup
+description: Designed, implemented, and experimentally validated a combined feedback and feedforward controller for a flexible motion system, optimizing tracking accuracy while maintaining closed-loop stability and robustness.
+importance: 2
+category: case-studies
+img: /assets/img/projects/motion-control/experimental_setup.jpg
+---
+
+import IconFilePdf from '~icons/fa-solid/file-pdf';
+import ProjectNav from "../../components/ProjectNav.astro";
+
+<div className="project-layout">
+
+  <aside className="project-sidebar">
+    <ProjectNav
+      items={[
+        { label: "Project description", id: "project-description" },
+        { label: "Engineering decisions", id: "engineering-decisions" },
+        { label: "Outcome", id: "outcome" },
+      ]}
+    />
+  </aside>
+
+  <main className="project-content">
+
+**Role:** Control engineering, controller design and experimental validation
+
+**Project-type:** Team project
+
+**Keywords:** Control engineering, system identification, loop shaping, 
+motion control, MATLAB, Simulink, ShapeIt
+
+<h2 id="project-description">Project description</h2>
+
+In this project, a feedback and feedforward control system was 
+developed for a fourth-order motion setup representing a 
+bidirectional scanning application.
+
+The objective was to accurately track a prescribed motion 
+trajectory consisting of constant-velocity scanning phases in 
+both directions, connected by turnaround motions.
+
+The main engineering challenge arose from the flexible dynamics 
+between the actuator and the non-collocated load. These dynamics 
+introduced mechanical resonances, limiting the achievable 
+tracking accuracy and controller bandwidth.
+
+The controller was designed through experimental system 
+identification and iterative loop shaping, implemented on the 
+physical setup, and validated against predefined performance 
+and robustness requirements.
+
+### My contributions
+
+As part of the team, I contributed to the design, tuning, and 
+experimental validation of the control system using MATLAB, 
+Simulink, and ShapeIt.
+
+The project involved analysing the system dynamics, evaluating 
+controller configurations, and iteratively improving tracking 
+performance while maintaining closed-loop stability and 
+robustness.
+
+<h2 id="engineering-decisions">Engineering decisions</h2>
+
+### Experimental system identification
+
+Before designing the controller, the dynamics of the experimental 
+setup were identified using frequency response measurements.
+
+The system was excited using white noise at a sampling frequency 
+of 4 kHz. Analysis of the measured frequency response revealed 
+a mechanical resonance at approximately 60.8 Hz.
+
+The Nyquist criterion was subsequently used to determine 
+closed-loop stability and identify the initial limitations of 
+the system.
+
+<figure>
+  <img
+    src="/assets/img/projects/motion-control/open_loop_frf.png"
+    alt="Measured frequency response of the fourth-order motion setup"
+  />
+  <figcaption>
+    Experimentally measured frequency response of the plant, 
+    revealing a mechanical resonance at approximately 60.8 Hz.
+  </figcaption>
+</figure>
+
+### Feedback controller design through loop shaping
+
+The feedback controller was developed through an iterative 
+loop-shaping process. Initially, the focus was on stabilizing 
+the system. Once stability was achieved, the controller was 
+further refined to improve tracking performance.
+
+A notch filter was introduced to attenuate the mechanical 
+resonance, while a lead filter was used to improve stability 
+and enable a higher controller bandwidth.
+
+Power spectral density analysis of the tracking error revealed 
+a dominant disturbance component at 3.65 Hz. An inverse notch 
+filter was introduced to locally increase the loop gain and 
+improve disturbance rejection at this frequency.
+
+Furthermore, a double integrator increased the low-frequency 
+loop gain, while a low-pass filter limited the influence of 
+high-frequency measurement noise.
+
+<figure>
+  <div
+    className="image-row-three"
+    style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
+  >
+    <figure>
+      <img
+        src="/assets/img/projects/motion-control/nyquist_comparision.png"
+        alt="Initial controller configurations"
+      />
+    </figure>
+
+    <figure>
+      <img
+        src="/assets/img/projects/motion-control/nyquist_comparision2.png"
+        alt="Refined controller configurations"
+      />
+    </figure>
+  </div>
+
+  <figcaption>
+    Evolution of the Nyquist plot during iterative controller
+    development, illustrating how different filters influenced
+    closed-loop stability and robustness.
+  </figcaption>
+</figure>
+
+The controller parameters were tuned experimentally to balance 
+tracking performance against robustness. Due to the waterbed 
+effect, reducing sensitivity in one frequency range introduced 
+increased sensitivity elsewhere, limiting the achievable 
+performance.
+
+### Feedforward compensation
+
+To further improve tracking accuracy, a feedforward controller 
+was introduced alongside the feedback controller.
+
+The feedforward controller consisted of three components:
+
+- Coulomb friction compensation
+- Velocity feedforward compensation
+- Acceleration feedforward compensation
+
+The individual compensation gains were tuned experimentally 
+using a reference trajectory that allowed the influence of 
+each component to be evaluated separately.
+
+Different Coulomb friction compensation gains were selected 
+for the forward and backward motions to account for the 
+observed direction-dependent system behaviour.
+
+<figure>
+  <img
+    src="/assets/img/projects/motion-control/final_feedforward.png"
+    alt="Simulink architecture of the feedforward controller"
+  />
+  <figcaption>
+    Architecture of the final feedforward controller, combining 
+    friction, velocity, and acceleration compensation.
+  </figcaption>
+</figure>
+
+### Reference trajectory optimization
+
+Besides optimizing the controller itself, the reference 
+trajectory was iteratively refined to improve tracking 
+performance.
+
+The trajectory design required a compromise between maximum 
+acceleration, jerk, available stroke, and scanning duration.
+
+Experimental evaluation was used to select trajectory parameters 
+that reduced tracking errors while ensuring that the motion 
+remained within the physical limitations of the setup.
+
+<h2 id="outcome">Outcome</h2>
+
+### Experimental performance
+
+The final combined feedback and feedforward controller was 
+implemented and evaluated on the physical motion setup.
+
+Through iterative loop shaping, the controller bandwidth 
+was increased from 5.30 Hz to 14.14 Hz, while maintaining 
+compliance with the prescribed maximum sensitivity requirement.
+
+The following experimental results were obtained:
+
+| Performance metric | Requirement | Achieved |
+|---|---:|---:|
+| RMS scanning error | ≤ 3.5 mrad | 2.22 mrad |
+| Peak scanning error | ≤ 6.8 mrad | 9.43 mrad |
+| Maximum sensitivity | ≤ 6 dB | 5.99 dB |
+| Trajectory duration | ≤ 11.054 s | 11.045 s |
+| Controller bandwidth | — | 14.14 Hz |
+
+<figure>
+  <img
+    src="/assets/img/projects/motion-control/MetricComparison.png"
+    alt="Measured RMS and peak tracking errors compared to requirements"
+  />
+  <figcaption>
+    Experimental evaluation of the RMS and peak tracking errors 
+    during the forward and return scanning phases.
+  </figcaption>
+</figure>
+
+Although the RMS tracking error and robustness requirements 
+were satisfied, the peak scanning error remained above the 
+specified limit.
+
+Further analysis revealed that the largest scanning errors 
+occurred at the beginning of the constant-velocity phases, 
+indicating that transient errors from the turnaround motions 
+contributed to the remaining performance limitations.
+
+<figure>
+  <img
+    src="/assets/img/projects/motion-control/PeakErrorSmaller.png"
+    alt="Tracking error measured during bidirectional scanning"
+  />
+  <figcaption>
+    Measured tracking error during bidirectional scanning, 
+    highlighting the remaining transient errors near the 
+    start of the scanning phases.
+  </figcaption>
+</figure>
+
+### Digital controller validation
+
+The frequency response of the implemented digital controller 
+was experimentally measured and compared with the controller 
+designed in ShapeIt.
+
+The close agreement between the measured and designed 
+discrete-time frequency responses validated the implementation 
+and demonstrated the importance of accounting for discretization 
+during controller design.
+
+<figure>
+  <img
+    src="/assets/img/projects/motion-control/ControllerComparison.png"
+    alt="Comparison of measured, discrete-time and continuous-time controller responses"
+  />
+  <figcaption>
+    Comparison between the designed and experimentally measured 
+    digital controller frequency responses and the analytical 
+    continuous-time controller.
+  </figcaption>
+</figure>
+
+### Further improvements
+
+Potential improvements include investigating higher-order 
+reference trajectories to reduce aggressive turnaround 
+motions and further refining the feedforward compensation 
+to mitigate transient tracking errors.
+
+### Final report
+
+Read the final report documenting the engineering process, 
+controller design, and experimental results in depth here:
+
+<a
+  href="/assets/pdf/52_FinalReport.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="pdf-icon-link"
+  aria-label="Open final report PDF"
+>
+  <IconFilePdf />
+</a>
+
+  </main>
+</div>

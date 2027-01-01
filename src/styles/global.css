@@ -79,6 +79,15 @@
     format('woff2');
 }
 
+/*Heritage leguacy*/
+@font-face {
+  font-family: "Heritage Legacy";
+  src: url("/assets/fonts/TheHeritageLegacyFancyLogo-xR2r8.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Configure dark: variant to use data-theme attribute (matches Base.astro) */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
