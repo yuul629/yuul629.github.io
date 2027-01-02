@@ -7,6 +7,31 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [2.0.2](https://github.com/yuul629/yuul629.github.io/compare/v2.0.1...v2.0.2) (2027-01-02)
+
+
+### Miscellaneous
+
+* update citation counts [skip ci] ([1064940](https://github.com/yuul629/yuul629.github.io/commit/10649406d81d134a4ec8c96cbb0242cd98e61a05))
+* update citation counts [skip ci] ([21b3487](https://github.com/yuul629/yuul629.github.io/commit/21b348708e3ec2eacdedc4c715de60025a13229a))
+* update citation counts [skip ci] ([9e3c016](https://github.com/yuul629/yuul629.github.io/commit/9e3c016bae704faa609af26a6c18a972124bd7e5))
+* update citation counts [skip ci] ([05289ce](https://github.com/yuul629/yuul629.github.io/commit/05289cead44a43568e765d0767b49cc5ef53b7d7))
+* update citation counts [skip ci] ([9abaa63](https://github.com/yuul629/yuul629.github.io/commit/9abaa63cb3a55305381655c9c6dc6d53bff793fc))
+* update citation counts [skip ci] ([777b0cf](https://github.com/yuul629/yuul629.github.io/commit/777b0cf59c394091c2c3adb68a825771fa850480))
+* update citation counts [skip ci] ([176c8bd](https://github.com/yuul629/yuul629.github.io/commit/176c8bdecb612d7f9879dab1ca54c4d1115b4264))
+* update citation counts [skip ci] ([cbb1727](https://github.com/yuul629/yuul629.github.io/commit/cbb17276d8842d7bd7e8b98eedc175523663988e))
+* update citation counts [skip ci] ([40d1649](https://github.com/yuul629/yuul629.github.io/commit/40d16495d31fdbbcc5dbedd084bbde85d6549091))
+* update citation counts [skip ci] ([4e6a075](https://github.com/yuul629/yuul629.github.io/commit/4e6a0751859a9f9d5bbc410b637c10c959018bac))
+* update citation counts [skip ci] ([34ef166](https://github.com/yuul629/yuul629.github.io/commit/34ef166a50f412a93f9c04d94d112fcc224ac3d4))
+* update citation counts [skip ci] ([f1383e2](https://github.com/yuul629/yuul629.github.io/commit/f1383e27b12efe04322af725478839390082a7fa))
+* update citation counts [skip ci] ([8dd4ddd](https://github.com/yuul629/yuul629.github.io/commit/8dd4ddd278b38d76305602ef65e8b1c1789200af))
+* update citation counts [skip ci] ([3cb6bfe](https://github.com/yuul629/yuul629.github.io/commit/3cb6bfecd1f80baf35cd21fd24539a7d30514dff))
+* update citation counts [skip ci] ([2ee38b8](https://github.com/yuul629/yuul629.github.io/commit/2ee38b814805cd3eb3d299d557f0798bc91a7555))
+* update citation counts [skip ci] ([22364b3](https://github.com/yuul629/yuul629.github.io/commit/22364b346007f31aec089a8fa86d07599b409769))
+* update citation counts [skip ci] ([37b0ef3](https://github.com/yuul629/yuul629.github.io/commit/37b0ef3d7b711c167a31c892f514d6f57a8d98e6))
+* update citation counts [skip ci] ([ed01372](https://github.com/yuul629/yuul629.github.io/commit/ed01372817c39af43f5dfbd65f2b1034e6ef0d07))
+* update citation counts [skip ci] ([a2ba1aa](https://github.com/yuul629/yuul629.github.io/commit/a2ba1aa173fee7e83ac229ce25a7d69ff3142640))
+
 ## [2.0.1](https://github.com/dadangnh/as-folio/compare/v2.0.0...v2.0.1) (2026-08-02)
 
 ### Bug Fixes
