@@ -21,8 +21,18 @@ const hasCategories = categories.length > 0;
 <Page title="Projects" description={`Projects by ${site.author.name}`}>
   <div class="post">
     <header class="post-header">
-      <h1 class="post-title">Projects</h1>
+      <h1 class="post-title">projects</h1>
       <p class="post-description">{site.pages.projects.description}</p>
+
+      {hasCategories && (
+        <nav class="category-nav" aria-label="Project categories">
+          {categories.map((cat) => (
+            <a href={`#${cat}`}>
+              {cat.replace(/[-_]/g, ' ')}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
 
     <article>
@@ -158,4 +168,39 @@ const hasCategories = categories.length > 0;
     flex-wrap: wrap;
     margin: 0 -0.5rem;
   }
+
+  /* ── Navigation bar ─────────────────────────────────────────────────────── */
+  .category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.category-nav a {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  color: var(--global-text-color);
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: all 0.2s ease;
+}
+
+.category-nav a:hover {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+}
+
+.projects a:has(h2.category) {
+  display: block;
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+}
 </style>
